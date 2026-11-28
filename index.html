@@ -3,13 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hammad World — Tiles, Sanitaryware &amp; Ceiling Materials</title>
+<title>Tiles, Sanitaryware &amp; Ceiling Shop in Ratabari | Hammad World</title>
 <meta name="theme-color" content="#fffaf0">
-<meta name="description" content="Explore tiles, sanitaryware and ceiling materials from Hammad World, Kazir Bazar, Ratabari, Assam. Contact us for prices and current availability.">
+<meta name="description" content="Explore floor and wall tiles, sanitaryware, PVC and other ceiling materials at Hammad World, Kazir Bazar, Ratabari, Sribhumi (Karimganj), Assam. Enquire for prices and availability.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta property="og:title" content="Hammad World — Tiles, Sanitaryware &amp; Ceiling Materials">
-<meta property="og:description" content="Explore our collection. Contact Hammad World in Kazir Bazar, Assam for prices and availability.">
+<meta property="og:title" content="Tiles, Sanitaryware &amp; Ceiling Shop in Ratabari | Hammad World">
+<meta property="og:description" content="Explore floor and wall tiles, sanitaryware, PVC and other ceiling materials at Hammad World, Kazir Bazar, Ratabari, Sribhumi (Karimganj), Assam. Enquire for prices and availability.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<script type="application/ld+json" id="localBusinessSchema">{"@context": "https://schema.org", "@type": "Store", "@id": "https://hammadworld.in/#store", "name": "Hammad World", "url": "https://hammadworld.in/", "telephone": "+91-9181598407", "description": "Explore floor and wall tiles, sanitaryware, PVC and other ceiling materials at Hammad World, Kazir Bazar, Ratabari, Sribhumi (Karimganj), Assam. Enquire for prices and availability.", "address": {"@type": "PostalAddress", "streetAddress": "Kazir Bazar, Ratabari, West Side of Kazir Bazar Jama Masjid", "addressLocality": "Ratabari", "addressRegion": "Assam", "postalCode": "788735", "addressCountry": "IN"}, "hasMap": "https://maps.app.goo.gl/tXprMeVhuYcXtPev8"}</script>
 <!-- Product photos all come from R2; warming that connection early means the
      first image starts downloading sooner instead of after a cold handshake. -->
 <link rel="preconnect" href="https://hammad-world-photo-upload.hammadworld25.workers.dev" crossorigin>
@@ -623,11 +625,11 @@ function breadcrumbs(p){
   return `<nav class="breadcrumb" aria-label="Breadcrumb">${entries.map(([label,state],i)=>`${i?'<span aria-hidden="true">/</span>':''}${i===entries.length-1?`<span aria-current="page">${esc(label)}</span>`:`<a href="${esc(routeURL(state))}" data-action="route">${esc(label)}</a>`}`).join('')}</nav>`;
 }
 function updateMetadata(p){
-  const title=(p?p.itemName:nav.sub||nav.cat||'Interior & Building Materials')+' | Hammad World';
-  const description=p?`${p.itemName}${p.material?' in '+p.material:''}${p.size?', '+p.size:''}. Explore product photos and enquire with Hammad World for price and availability.`:`Explore ${nav.sub||nav.cat||'tiles, ceilings and interior materials'} at Hammad World, Kazir Bazar, Assam.`;
+  const title=(p?p.itemName+' | Hammad World, Ratabari':nav.sub||nav.cat?(nav.sub||nav.cat)+' in Ratabari | Hammad World':"Tiles, Sanitaryware & Ceiling Shop in Ratabari | Hammad World");
+  const description=p?`${p.itemName}${p.material?' in '+p.material:''}${p.size?', '+p.size:''}. Explore product photos and enquire with Hammad World for price and availability.`:(nav.sub||nav.cat?`Explore ${nav.sub||nav.cat} at Hammad World, Kazir Bazar, Ratabari, Sribhumi (Karimganj), Assam. Enquire for prices and availability.`:"Explore floor and wall tiles, sanitaryware, PVC and other ceiling materials at Hammad World, Kazir Bazar, Ratabari, Sribhumi (Karimganj), Assam. Enquire for prices and availability.");
   document.title=title;document.querySelector('meta[name="description"]').content=description;
   document.querySelector('meta[property="og:title"]').content=title;document.querySelector('meta[property="og:description"]').content=description;
-  let canonical=document.querySelector('link[rel="canonical"]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.append(canonical);}canonical.href=new URL(p?productHref(p):routeURL(nav),location.href).href;
+  let canonical=document.querySelector('link[rel="canonical"]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.append(canonical);}const canonicalURL=new URL(p?productHref(p):routeURL(nav),'https://hammadworld.in/');canonicalURL.pathname='/';for(const key of [...canonicalURL.searchParams.keys()])if(!['category','type','group','product'].includes(key))canonicalURL.searchParams.delete(key);canonical.href=canonicalURL.href;
   let schema=$('pageSchema');if(!schema){schema=document.createElement('script');schema.id='pageSchema';schema.type='application/ld+json';document.head.append(schema);}
   const links=[['Home',{}],...(nav.cat?[[nav.cat,{cat:nav.cat}]]:[]),...(nav.sub?[[nav.sub,{cat:nav.cat,sub:nav.sub}]]:[]),...(p?[[p.itemName,nav]]:[])];
   const data=[{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:links.map(([name,state],i)=>({'@type':'ListItem',position:i+1,name,item:new URL(routeURL(state),location.href).href}))}];
