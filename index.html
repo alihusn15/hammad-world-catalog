@@ -628,9 +628,76 @@ function breadcrumbs(p){
   if(p)entries.push([p.itemName,null]);
   return `<nav class="breadcrumb" aria-label="Breadcrumb">${entries.map(([label,state],i)=>`${i?'<span aria-hidden="true">/</span>':''}${i===entries.length-1?`<span aria-current="page">${esc(label)}</span>`:`<a href="${esc(routeURL(state))}" data-action="route">${esc(label)}</a>`}`).join('')}</nav>`;
 }
+const collectionTerms = {
+  "Ceiling": {
+    "AC Cement Sheet": [
+      "AC cement ceiling sheets",
+      "সিলিংয়ের এসি সিমেন্ট শিট"
+    ],
+    "PVC Laminated": [
+      "laminated PVC ceiling designs",
+      "ল্যামিনেটেড পিভিসি সিলিং ডিজাইন"
+    ],
+    "Accessories": [
+      "ceiling cross tees and GI angles",
+      "সিলিংয়ের ক্রস টি ও জিআই অ্যাঙ্গেল"
+    ],
+    "PVC": [
+      "PVC ceiling panels",
+      "পিভিসি সিলিং প্যানেলের দাম"
+    ],
+    "WPC": [
+      "WPC ceiling panels",
+      "ডব্লিউপিসি সিলিং প্যানেল"
+    ],
+    "GYPSUM": [
+      "gypsum ceiling materials",
+      "জিপসাম সিলিংয়ের দাম"
+    ]
+  },
+  "Sanitaryware": {
+    "Basins": [
+      "18x16 and 18x24 sinks",
+      "১৮x১৬ ও ১৮x২৪ সিঙ্ক"
+    ],
+    "Commodes": [
+      "Orissa pans and wall-hung toilets",
+      "ওড়িশা প্যান ও ওয়াল হাং কমোড"
+    ],
+    "Accessories": [
+      "toilet flush cistern",
+      "কমোডের ফ্লাশ ট্যাঙ্ক"
+    ]
+  },
+  "Tiles": {
+    "Wall Tiles": [
+      "wall tile designs",
+      "দেওয়ালের টাইলস ডিজাইন"
+    ],
+    "BOARDERS AND HIGHLITERS": [
+      "tile borders and highlighter tiles",
+      "বর্ডার টাইলস ও হাইলাইটার টাইলস"
+    ],
+    "Accessories": [
+      "Truebuild white cement",
+      "ট্রুবিল্ড সাদা সিমেন্টের দাম"
+    ],
+    "Floor Tiles": [
+      "floor tiles",
+      "মেঝের টাইলসের দাম"
+    ]
+  },
+  "Wall Decoration": {
+    "Pvc": [
+      "PVC wall moulding and UV marble designs",
+      "দেওয়ালের পিভিসি মোল্ডিং ও ইউভি মার্বেল ডিজাইন"
+    ]
+  }
+};
 function updateMetadata(p){
-  const title=(p?p.itemName+' | Hammad World, Ratabari':nav.sub||nav.cat?(nav.sub?[nav.sub,nav.cat].join(' · '):nav.cat)+' in Ratabari | Hammad World':"Tiles, Sanitaryware & Ceiling Shop in Ratabari | Hammad World");
-  const description=p?`${p.itemName}${p.material?' in '+p.material:''}${p.size?', '+p.size:''}. Explore product photos and enquire with Hammad World for price and availability.`:(nav.sub||nav.cat?`Explore ${nav.sub?[nav.sub,nav.cat].join(' · '):nav.cat} at Hammad World, Kazir Bazar, Ratabari, Sribhumi (Karimganj), Assam. Enquire for prices and availability.`:"Explore floor and wall tiles, sanitaryware, PVC and other ceiling materials at Hammad World, Kazir Bazar, Ratabari, Sribhumi (Karimganj), Assam. Enquire for prices and availability.");
+  const terms=collectionTerms[nav.cat]?.[nav.sub];
+  const title=(p?p.itemName+' | Hammad World, Ratabari':nav.sub||nav.cat?(Array.isArray(terms)?terms[0].charAt(0).toUpperCase()+terms[0].slice(1):nav.sub?[nav.sub,nav.cat].join(' · '):nav.cat)+' in Ratabari | Hammad World':"Tiles, Sanitaryware & Ceiling Shop in Ratabari | Hammad World");
+  const description=p?`${p.itemName}${p.material?' in '+p.material:''}${p.size?', '+p.size:''}. Explore product photos and enquire with Hammad World for price and availability.`:(nav.sub||nav.cat?`Explore ${Array.isArray(terms)?terms[0]:nav.sub?[nav.sub,nav.cat].join(' · '):nav.cat} at Hammad World, Kazir Bazar, Ratabari, Sribhumi (Karimganj), Assam. Enquire for prices and availability.`:"Explore floor and wall tiles, sanitaryware, PVC and other ceiling materials at Hammad World, Kazir Bazar, Ratabari, Sribhumi (Karimganj), Assam. Enquire for prices and availability.");
   document.title=title;document.querySelector('meta[name="description"]').content=description;
   document.querySelector('meta[property="og:title"]').content=title;document.querySelector('meta[property="og:description"]').content=description;
   let canonical=document.querySelector('link[rel="canonical"]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.append(canonical);}const canonicalURL=new URL(p?productHref(p):routeURL(nav),'https://hammadworld.in/');canonicalURL.pathname='/';for(const key of [...canonicalURL.searchParams.keys()])if(!['category','type','group','product'].includes(key))canonicalURL.searchParams.delete(key);canonical.href=canonicalURL.href;
@@ -789,6 +856,8 @@ function renderBrowse(){
   }
   const items=categoryItems();
   let html=breadcrumbs()+`<div class="eyebrow">${nav.sub?'The collection':'Explore the catalogue'}</div><h1 class="collection-title">${esc(nav.sub||nav.cat)}${nav.mode==='other'?' / Other':''}</h1><p class="section-intro">${nav.sub?'Explore product photos, specifications and availability.':'Find the right materials for your space. Choose a collection below.'}</p>`;
+  const terms=collectionTerms[nav.cat]?.[nav.sub];
+  if(Array.isArray(terms))html+=`<p class="section-intro" lang="bn">${esc(terms[1])} নিয়ে জানতে পছন্দের মডেলের কোড পাঠান।</p>`;
   if(!nav.sub && !nav.mode){
     const descriptions={
       Tiles:'মেঝে ও দেওয়ালের টাইলস দেখুন। পছন্দের মডেলের কোড পাঠিয়ে বর্তমান দাম ও মজুত জেনে নিন।',
